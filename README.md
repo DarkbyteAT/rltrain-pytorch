@@ -1,4 +1,13 @@
-# RLTrain
+# RLTrain (PyTorch — preserved lineage)
+
+> **Active development moved to JAX in June 2026.** This repository preserves the final PyTorch version of rltrain at commit [`4dc1f0a`](https://github.com/DarkbyteAT/rltrain-pytorch/commit/4dc1f0a) — the last commit before the JAX migration ([PR #29](https://github.com/DarkbyteAT/rltrain/pull/29)) squash-merged into the main `rltrain` repo on 2026-06-05.
+>
+> - **Use the active JAX version:** [`DarkbyteAT/rltrain`](https://github.com/DarkbyteAT/rltrain) — JAX-native, Equinox-based, composes with the sibling ecosystem (samgria for gradient transforms, xptrack for tracking, toblox for networks).
+> - **Use this repo if** you need a PyTorch reference for the same algorithm hierarchy, you're studying the migration history, or you want to fork the PyTorch lineage for downstream PyTorch-side work. PyTorch-side patches against this repo are welcome but the maintenance bar is "keep it buildable" rather than "feature parity with the JAX line."
+> - **The two lines are not API-compatible.** The migration changed every public surface (Agent ABC → Protocol, state-on-self → state-as-pytree, learn signature, callback hook shapes, JSON config schema, FQN paths). See [the JAX-line CHANGELOG](https://github.com/DarkbyteAT/rltrain/blob/main/CHANGELOG.md) for the full diff between this lineage and `v1.0.0` of the JAX line.
+> - **The `pytorch-legacy` branch on the main rltrain repo** also points at `4dc1f0a` — that's the bookmark inside the JAX repo's history. This standalone repo gives the PyTorch lineage its own namespace for parallel development without polluting the JAX trunk.
+
+---
 
 A modular PyTorch framework for deep reinforcement learning research. JSON-driven configuration, composable neural network architectures, and robust optimisation techniques — designed for comparing RL algorithms across environments with minimal boilerplate.
 
